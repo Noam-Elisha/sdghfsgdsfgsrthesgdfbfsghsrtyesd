@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>הנסיכה והירח – סיפור לילה טוב</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;700;900&family=Secular+One&display=swap');
+
+  :root {
+    --deep-night: #0a0e2a;
+    --midnight: #111640;
+    --soft-gold: #f5d680;
+    --pale-moon: #f0e6c0;
+    --silver-star: #c8d8f0;
+    --rose-blush: #e8a0b0;
+    --healing-glow: #b8d8f8;
+    --text-light: #d8d8e8;
+    --text-dim: #8888a8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--deep-night);
+    color: var(--text-light);
+    font-family: 'Heebo', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Stars background */
+  .stars {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .star {
+    position: absolute;
+    width: 2px; height: 2px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle var(--dur) ease-in-out infinite alternate;
+  }
+
+  @keyframes twinkle {
+    0% { opacity: 0.2; transform: scale(0.8); }
+    100% { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* Moon floating in the sky */
+  .floating-moon {
+    position: fixed;
+    top: 40px;
+    left: 40px;
+    width: 80px; height: 80px;
+    background: radial-gradient(circle at 35% 35%, #fffde8, var(--soft-gold));
+    border-radius: 50%;
+    box-shadow: 0 0 40px rgba(245, 214, 128, 0.4), 0 0 80px rgba(245, 214, 128, 0.15);
+    z-index: 2;
+    animation: moonFloat 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+
+  @keyframes moonFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+  }
+
+  /* Container */
+  .story-container {
+    position: relative;
+    z-index: 1;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 60px 30px 100px;
+  }
+
+  /* Title */
+  .story-title {
+    font-family: 'Secular One', sans-serif;
+    font-size: 3rem;
+    color: var(--soft-gold);
+    text-align: center;
+    margin-bottom: 10px;
+    text-shadow: 0 0 30px rgba(245, 214, 128, 0.3);
+    animation: fadeInDown 1.2s ease-out;
+  }
+
+  .story-subtitle {
+    text-align: center;
+    font-size: 1.1rem;
+    color: var(--text-dim);
+    margin-bottom: 60px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    animation: fadeInDown 1.2s ease-out 0.3s both;
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Illustration panels */
+  .illustration {
+    width: 100%;
+    height: 260px;
+    border-radius: 20px;
+    margin: 30px 0;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+  }
+
+  .illustration svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Story sections */
+  .story-section {
+    margin-bottom: 50px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: sectionReveal 0.8s ease-out forwards;
+  }
+
+  .story-section:nth-child(2) { animation-delay: 0.4s; }
+  .story-section:nth-child(3) { animation-delay: 0.6s; }
+  .story-section:nth-child(4) { animation-delay: 0.8s; }
+  .story-section:nth-child(5) { animation-delay: 1.0s; }
+  .story-section:nth-child(6) { animation-delay: 1.2s; }
+  .story-section:nth-child(7) { animation-delay: 1.4s; }
+
+  @keyframes sectionReveal {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .story-text {
+    font-size: 1.35rem;
+    line-height: 2.2;
+    font-weight: 300;
+    color: var(--text-light);
+    text-align: right;
+  }
+
+  .story-text .highlight {
+    color: var(--soft-gold);
+    font-weight: 700;
+  }
+
+  .story-text .moon-word {
+    color: var(--pale-moon);
+    font-weight: 700;
+    text-shadow: 0 0 8px rgba(245, 214, 128, 0.3);
+  }
+
+  .story-text .princess-word {
+    color: var(--rose-blush);
+    font-weight: 700;
+  }
+
+  /* Decorative dividers */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 40px 0;
+    color: var(--text-dim);
+    font-size: 0.8rem;
+    letter-spacing: 6px;
+  }
+
+  .divider::before, .divider::after {
+    content: '';
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(to left, transparent, var(--text-dim), transparent);
+  }
+
+  /* Ending */
+  .story-ending {
+    text-align: center;
+    margin-top: 60px;
+    padding: 40px;
+    background: radial-gradient(ellipse at center, rgba(245, 214, 128, 0.05), transparent 70%);
+    border-radius: 30px;
+  }
+
+  .ending-text {
+    font-family: 'Secular One', sans-serif;
+    font-size: 1.6rem;
+    color: var(--soft-gold);
+    margin-bottom: 15px;
+  }
+
+  .ending-sub {
+    font-size: 1rem;
+    color: var(--text-dim);
+    font-weight: 300;
+  }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .story-title { font-size: 2.2rem; }
+    .story-text { font-size: 1.15rem; line-height: 2; }
+    .floating-moon { width: 50px; height: 50px; top: 20px; left: 20px; }
+    .story-container { padding: 40px 20px 80px; }
+    .illustration { height: 200px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<div class="floating-moon"></div>
+
+<div class="story-container">
+
+  <h1 class="story-title">הנסיכה והירח</h1>
+  <p class="story-subtitle">סיפור לילה טוב</p>
+
+  <!-- Section 1 -->
+  <div class="story-section">
+    <div class="illustration">
+      <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- Castle scene at night -->
+        <defs>
+          <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0a0e2a"/>
+            <stop offset="100%" stop-color="#1a1f50"/>
+          </linearGradient>
+          <radialGradient id="moonGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="#fffde8"/>
+            <stop offset="60%" stop-color="#f5d680"/>
+            <stop offset="100%" stop-color="#f5d68000"/>
+          </radialGradient>
+        </defs>
+        <rect fill="url(#sky1)" width="700" height="260"/>
+        <!-- Stars -->
+        <circle cx="100" cy="30" r="1.5" fill="white" opacity="0.8"/>
+        <circle cx="200" cy="60" r="1" fill="white" opacity="0.6"/>
+        <circle cx="400" cy="25" r="1.5" fill="white" opacity="0.9"/>
+        <circle cx="550" cy="50" r="1" fill="white" opacity="0.7"/>
+        <circle cx="650" cy="35" r="1.2" fill="white" opacity="0.5"/>
+        <circle cx="300" cy="45" r="1" fill="white" opacity="0.8"/>
+        <circle cx="480" cy="70" r="1.5" fill="white" opacity="0.6"/>
+        <!-- Moon -->
+        <circle cx="580" cy="70" r="40" fill="url(#moonGlow)"/>
+        <circle cx="580" cy="70" r="28" fill="#fffde8"/>
+        <circle cx="572" cy="62" r="5" fill="#f0dca0" opacity="0.4"/>
+        <circle cx="590" cy="75" r="3" fill="#f0dca0" opacity="0.3"/>
+        <!-- Desert hills -->
+        <ellipse cx="350" cy="280" rx="500" ry="100" fill="#1a1530"/>
+        <ellipse cx="150" cy="300" rx="300" ry="120" fill="#15122a"/>
+        <!-- Castle -->
+        <rect x="260" y="120" width="180" height="140" fill="#2a2550" rx="3"/>
+        <rect x="290" y="90" width="30" height="70" fill="#2a2550"/>
+        <rect x="380" y="100" width="30" height="60" fill="#2a2550"/>
+        <polygon points="290,90 305,60 320,90" fill="#3a3070"/>
+        <polygon points="380,100 395,72 410,100" fill="#3a3070"/>
+        <!-- Castle windows (one lit golden - the princess's room) -->
+        <rect x="310" y="145" width="22" height="30" fill="#1a1530" rx="11" ry="11"/>
+        <rect x="370" y="145" width="22" height="30" fill="#f5d680" rx="11" ry="11" opacity="0.8"/>
+        <rect x="310" y="200" width="18" height="22" fill="#1a1530" rx="2"/>
+        <rect x="370" y="200" width="18" height="22" fill="#1a1530" rx="2"/>
+        <!-- Gate -->
+        <rect x="333" y="210" width="34" height="50" fill="#1a1530" rx="17" ry="17"/>
+        <!-- Palm trees -->
+        <rect x="190" y="170" width="6" height="90" fill="#2a2040"/>
+        <ellipse cx="193" cy="165" rx="30" ry="12" fill="#1a3020" transform="rotate(-15, 193, 165)"/>
+        <ellipse cx="193" cy="168" rx="28" ry="10" fill="#1a3520" transform="rotate(10, 193, 168)"/>
+        <rect x="500" y="180" width="5" height="80" fill="#2a2040"/>
+        <ellipse cx="502" cy="175" rx="25" ry="10" fill="#1a3020" transform="rotate(12, 502, 175)"/>
+        <ellipse cx="502" cy="178" rx="24" ry="9" fill="#1a3520" transform="rotate(-8, 502, 178)"/>
+      </svg>
+    </div>
+    <p class="story-text">
+      לִפְנֵי שָׁנִים רַבּוֹת, בְּאֶרֶץ יִשְׂרָאֵל הָעַתִּיקָה, עָמַד אַרְמוֹן גָּדוֹל עַל גִּבְעָה גְבוֹהָה.
+      בָּאַרְמוֹן הַזֶּה חָיָה <span class="princess-word">נְסִיכָה</span> קְטַנָּה וּמְתוּקָה בְּשֵׁם <span class="highlight">כּוֹכָבִית</span>.
+      כּוֹכָבִית אָהֲבָה לִרְקֹד בַּגָּן, לָשִׁיר עִם הַצִּפּוֹרִים, וּלְסַפֵּר סִפּוּרִים לַפְּרָפָרִים.
+    </p>
+  </div>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- Section 2 -->
+  <div class="story-section">
+    <div class="illustration">
+      <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sick princess in bed -->
+        <defs>
+          <linearGradient id="room" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a1540"/>
+            <stop offset="100%" stop-color="#251f50"/>
+          </linearGradient>
+        </defs>
+        <rect fill="url(#room)" width="700" height="260"/>
+        <!-- Window with night sky -->
+        <rect x="500" y="30" width="100" height="130" fill="#0a0e2a" rx="50" ry="50"/>
+        <rect x="548" y="30" width="4" height="130" fill="#3a3060"/>
+        <rect x="500" y="93" width="100" height="4" fill="#3a3060"/>
+        <circle cx="535" cy="60" r="8" fill="#fffde8" opacity="0.6"/>
+        <!-- Bed -->
+        <rect x="120" y="150" width="350" height="90" fill="#3a2860" rx="10"/>
+        <rect x="110" y="140" width="30" height="110" fill="#4a3870" rx="5"/>
+        <rect x="460" y="170" width="20" height="80" fill="#4a3870" rx="5"/>
+        <!-- Blanket -->
+        <rect x="140" y="170" width="320" height="60" fill="#5a4090" rx="8"/>
+        <!-- Pillow -->
+        <ellipse cx="180" cy="168" rx="45" ry="18" fill="#d8c8e8"/>
+        <!-- Princess head -->
+        <circle cx="185" cy="148" r="25" fill="#f0d0b0"/>
+        <!-- Hair -->
+        <path d="M160,148 Q160,120 185,118 Q210,120 210,148" fill="#2a1a10"/>
+        <path d="M160,148 Q155,160 158,170" fill="#2a1a10"/>
+        <path d="M210,148 Q215,155 212,165" fill="#2a1a10"/>
+        <!-- Sleeping face -->
+        <path d="M175,150 Q178,148 181,150" stroke="#8a6050" fill="none" stroke-width="1.5"/>
+        <path d="M189,150 Q192,148 195,150" stroke="#8a6050" fill="none" stroke-width="1.5"/>
+        <path d="M180,158 Q185,161 190,158" stroke="#c08070" fill="none" stroke-width="1"/>
+        <!-- Blush (fever) -->
+        <circle cx="174" cy="155" r="5" fill="#e8a0a0" opacity="0.4"/>
+        <circle cx="196" cy="155" r="5" fill="#e8a0a0" opacity="0.4"/>
+        <!-- Small crown on nightstand -->
+        <rect x="80" y="175" width="25" height="3" fill="#f5d680"/>
+        <polygon points="82,175 87,165 92,175" fill="#f5d680"/>
+        <polygon points="92,175 97,167 102,175" fill="#f5d680"/>
+        <!-- Candle -->
+        <rect x="87" y="145" width="6" height="25" fill="#e8d8c0"/>
+        <ellipse cx="90" cy="142" rx="5" ry="8" fill="#f5d680" opacity="0.6"/>
+        <ellipse cx="90" cy="143" rx="3" ry="5" fill="#fffde8" opacity="0.8"/>
+      </svg>
+    </div>
+    <p class="story-text">
+      אֲבָל יוֹם אֶחָד, <span class="princess-word">כּוֹכָבִית</span> חָלְתָה.
+      הָעֵינַיִם הַמְּבַרִּיקוֹת שֶׁלָּהּ נִסְגְּרוּ, הַלְּחָיַיִם הַוְּרֻדּוֹת הֶחְוִירוּ, 
+      וְהַקּוֹל הַמָּתוֹק שֶׁלָּהּ נִדַּם. הַנְּסִיכָה שָׁכְבָה בַּמִּטָּה שֶׁלָּהּ,
+      חַלָּשָׁה וְעֲיֵפָה, וְכָל הָאַרְמוֹן הָיָה עָצוּב.
+    </p>
+  </div>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- Section 3 -->
+  <div class="story-section">
+    <p class="story-text">
+      הַמֶּלֶךְ הָאָב קָרָא לְכָל הָרוֹפְאִים בָּאָרֶץ — מִירוּשָׁלַיִם וְעַד יָפוֹ, 
+      מִצְפַת וְעַד בְּאֵר שֶׁבַע. הֵם בָּדְקוּ, חָשְׁבוּ, וְניעְנְעוּ בְּרֹאשָׁם. 
+      <span class="highlight">"אֵין לָנוּ תְּרוּפָה,"</span> אָמְרוּ בְּעֶצֶב.
+    </p>
+  </div>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- Section 4 -->
+  <div class="story-section">
+    <div class="illustration">
+      <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- Wise old woman scene -->
+        <defs>
+          <linearGradient id="desert" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1a1040"/>
+            <stop offset="60%" stop-color="#201550"/>
+            <stop offset="100%" stop-color="#2a1a30"/>
+          </linearGradient>
+        </defs>
+        <rect fill="url(#desert)" width="700" height="260"/>
+        <!-- Stars -->
+        <circle cx="80" cy="30" r="1.2" fill="white" opacity="0.7"/>
+        <circle cx="250" cy="50" r="1.5" fill="white" opacity="0.5"/>
+        <circle cx="620" cy="25" r="1" fill="white" opacity="0.8"/>
+        <circle cx="450" cy="40" r="1.3" fill="white" opacity="0.6"/>
+        <!-- Desert ground -->
+        <ellipse cx="350" cy="320" rx="500" ry="130" fill="#2a1a30"/>
+        <!-- Old olive tree -->
+        <path d="M480,250 Q470,180 490,150 Q485,140 475,135 Q480,120 500,125 Q510,115 520,125 Q530,120 525,135 Q530,145 520,150 Q530,180 520,250" fill="#3a4030"/>
+        <rect x="495" y="150" width="10" height="100" fill="#4a3820"/>
+        <!-- Wise woman -->
+        <circle cx="320" cy="150" r="22" fill="#d8c0a0"/>
+        <!-- Headscarf -->
+        <path d="M298,148 Q298,125 320,122 Q342,125 342,148 Q342,138 340,150 L345,180 Q320,175 295,180 L300,150 Q298,138 298,148" fill="#4a3070"/>
+        <!-- Face -->
+        <circle cx="312" cy="150" r="2" fill="#5a4030"/>
+        <circle cx="328" cy="150" r="2" fill="#5a4030"/>
+        <path d="M315,160 Q320,164 325,160" stroke="#8a6050" fill="none" stroke-width="1.2"/>
+        <!-- Wrinkles -->
+        <path d="M305,145 L308,144" stroke="#b8a080" fill="none" stroke-width="0.5"/>
+        <path d="M332,145 L335,144" stroke="#b8a080" fill="none" stroke-width="0.5"/>
+        <!-- Body/robe -->
+        <path d="M300,172 L290,250 L350,250 L340,172" fill="#4a3070"/>
+        <!-- Raised hand pointing up -->
+        <path d="M340,172 L360,145 L363,130" stroke="#d8c0a0" fill="none" stroke-width="6" stroke-linecap="round"/>
+        <!-- Moon she points to -->
+        <circle cx="400" cy="60" r="30" fill="#fffde8" opacity="0.2"/>
+        <circle cx="400" cy="60" r="22" fill="#fffde8"/>
+        <circle cx="393" cy="53" r="4" fill="#f0dca0" opacity="0.4"/>
+        <circle cx="407" cy="65" r="2.5" fill="#f0dca0" opacity="0.3"/>
+        <!-- Glow rays -->
+        <line x1="400" y1="30" x2="400" y2="18" stroke="#f5d680" stroke-width="1.5" opacity="0.4"/>
+        <line x1="425" y1="40" x2="435" y2="32" stroke="#f5d680" stroke-width="1.5" opacity="0.4"/>
+        <line x1="375" y1="40" x2="365" y2="32" stroke="#f5d680" stroke-width="1.5" opacity="0.4"/>
+        <line x1="430" y1="60" x2="442" y2="60" stroke="#f5d680" stroke-width="1.5" opacity="0.4"/>
+        <line x1="370" y1="60" x2="358" y2="60" stroke="#f5d680" stroke-width="1.5" opacity="0.4"/>
+      </svg>
+    </div>
+    <p class="story-text">
+      אָז הִגִּיעָה סָבְתָא חֲכָמָה מֵהַמִּדְבָּר. הִיא הִסְתַּכְּלָה עַל כּוֹכָבִית 
+      וְאָמְרָה בְּקוֹל רַךְ: <span class="highlight">"רַק <span class="moon-word">הַיָּרֵחַ</span> יָכוֹל לְרַפֵּא אוֹתָהּ. 
+      צְרִיכִים לְהָבִיא טִפָּה שֶׁל אוֹר יָרֵחַ טָהוֹר, וּלְטַפְטֵף אוֹתָהּ עַל לִבָּהּ."</span>
+    </p>
+  </div>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- Section 5 -->
+  <div class="story-section">
+    <p class="story-text">
+      <span class="highlight">"אֲבָל אֵיךְ אֶפְשָׁר לֶאֱסוֹף אוֹר יָרֵחַ?"</span> שָׁאַל הַמֶּלֶךְ.
+      הַסָּבְתָא חִיְּכָה: <span class="highlight">"בְּלַיְלָה שֶׁל יָרֵחַ מָלֵא, לְכוּ אֶל מַעְיַן הַכֶּסֶף 
+      בַּהָרִים. שָׁם הַמַּיִם מַחְזִירִים אֶת אוֹר <span class="moon-word">הַיָּרֵחַ</span> כְּמוֹ מַרְאָה. 
+      מַלְּאוּ צִנְצֶנֶת זְכוּכִית, וּמַהֲרוּ חֲזָרָה לִפְנֵי שֶׁהַשַּׁחַר עוֹלֶה."</span>
+    </p>
+  </div>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- Section 6 -->
+  <div class="story-section">
+    <div class="illustration">
+      <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- Spring scene - collecting moonlight -->
+        <defs>
+          <linearGradient id="nightMt" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0a0e2a"/>
+            <stop offset="100%" stop-color="#151040"/>
+          </linearGradient>
+          <radialGradient id="waterGlow" cx="0.5" cy="0.3" r="0.5">
+            <stop offset="0%" stop-color="#f5d68040"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+        </defs>
+        <rect fill="url(#nightMt)" width="700" height="260"/>
+        <!-- Big moon -->
+        <circle cx="350" cy="50" r="45" fill="#fffde8" opacity="0.15"/>
+        <circle cx="350" cy="50" r="32" fill="#fffde8"/>
+        <circle cx="340" cy="42" r="6" fill="#f0dca0" opacity="0.4"/>
+        <circle cx="358" cy="55" r="3.5" fill="#f0dca0" opacity="0.3"/>
+        <circle cx="345" cy="60" r="2" fill="#f0dca0" opacity="0.25"/>
+        <!-- Mountains -->
+        <polygon points="0,200 100,100 200,180 300,90 400,170 500,80 600,150 700,120 700,260 0,260" fill="#1a1535"/>
+        <polygon points="0,220 150,140 250,200 350,120 500,180 650,130 700,170 700,260 0,260" fill="#201845"/>
+        <!-- Spring/pool -->
+        <ellipse cx="350" cy="230" rx="120" ry="30" fill="#1a2550"/>
+        <ellipse cx="350" cy="230" rx="120" ry="30" fill="url(#waterGlow)"/>
+        <!-- Moon reflection in water -->
+        <ellipse cx="350" cy="232" rx="18" ry="6" fill="#fffde8" opacity="0.5"/>
+        <ellipse cx="350" cy="235" rx="12" ry="3" fill="#fffde8" opacity="0.3"/>
+        <!-- Sparkles on water -->
+        <circle cx="300" cy="225" r="1.5" fill="#f5d680" opacity="0.6"/>
+        <circle cx="390" cy="228" r="1" fill="#f5d680" opacity="0.5"/>
+        <circle cx="340" cy="238" r="1.2" fill="#f5d680" opacity="0.4"/>
+        <circle cx="370" cy="222" r="1" fill="#f5d680" opacity="0.7"/>
+        <!-- King figure collecting water -->
+        <rect x="260" y="180" width="12" height="35" fill="#3a2860"/>
+        <circle cx="266" cy="175" r="10" fill="#d8c0a0"/>
+        <!-- Crown -->
+        <polygon points="258,168 262,158 266,165 270,158 274,168" fill="#f5d680"/>
+        <!-- Arm with jar -->
+        <line x1="272" y1="190" x2="295" y2="215" stroke="#d8c0a0" stroke-width="4" stroke-linecap="round"/>
+        <!-- Glass jar -->
+        <rect x="288" y="208" width="16" height="20" fill="#b8d8f8" opacity="0.3" rx="2"/>
+        <rect x="290" y="205" width="12" height="4" fill="#b8d8f8" opacity="0.5" rx="1"/>
+        <!-- Moonlight beam going into jar -->
+        <path d="M350,82 L300,210 L310,210 L355,82" fill="#f5d680" opacity="0.08"/>
+        <!-- Rocks -->
+        <ellipse cx="430" cy="220" rx="25" ry="12" fill="#252040"/>
+        <ellipse cx="250" cy="225" rx="18" ry="10" fill="#252040"/>
+        <!-- Small flowers -->
+        <circle cx="210" cy="218" r="3" fill="#e8a0b0" opacity="0.5"/>
+        <circle cx="480" cy="215" r="2.5" fill="#a0b0e8" opacity="0.5"/>
+        <circle cx="450" cy="222" r="2" fill="#e8a0b0" opacity="0.4"/>
+      </svg>
+    </div>
+    <p class="story-text">
+      הַמֶּלֶךְ לֹא חִכָּה אֲפִלּוּ רֶגַע. הוּא רָכַב כָּל הַלַּיְלָה עַד שֶׁהִגִּיעַ לַמַּעְיָן.
+      וְשָׁם, בְּאֶמְצַע הַהָרִים, הַמַּיִם נָצְצוּ כְּמוֹ כֶּסֶף חַי.
+      <span class="moon-word">הַיָּרֵחַ הַמָּלֵא</span> הֵאִיר מִלְמַעְלָה, וְהָאוֹר שֶׁלוֹ רָקַד עַל פְּנֵי הַמַּיִם.
+      הַמֶּלֶךְ מִלֵּא צִנְצֶנֶת זְכוּכִית בְּמַיִם זוֹהֲרִים, וְדָהַר חֲזָרָה אֶל הָאַרְמוֹן.
+    </p>
+  </div>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- Section 7 -->
+  <div class="story-section">
+    <div class="illustration">
+      <svg viewBox="0 0 700 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- Healing scene -->
+        <defs>
+          <radialGradient id="healGlow" cx="0.45" cy="0.5" r="0.5">
+            <stop offset="0%" stop-color="#b8d8f830"/>
+            <stop offset="40%" stop-color="#f5d68015"/>
+            <stop offset="100%" stop-color="transparent"/>
+          </radialGradient>
+          <linearGradient id="roomHeal" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#151040"/>
+            <stop offset="100%" stop-color="#201550"/>
+          </linearGradient>
+        </defs>
+        <rect fill="url(#roomHeal)" width="700" height="260"/>
+        <rect fill="url(#healGlow)" width="700" height="260"/>
+        <!-- Sparkles everywhere -->
+        <circle cx="150" cy="50" r="2" fill="#f5d680" opacity="0.6">
+          <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="300" cy="30" r="1.5" fill="#b8d8f8" opacity="0.5">
+          <animate attributeName="opacity" values="0.5;0.1;0.5" dur="2.5s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="500" cy="60" r="2" fill="#f5d680" opacity="0.7">
+          <animate attributeName="opacity" values="0.7;0.2;0.7" dur="1.8s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="400" cy="80" r="1.5" fill="#b8d8f8" opacity="0.4">
+          <animate attributeName="opacity" values="0.4;0.1;0.4" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="250" cy="100" r="2" fill="#f5d680" opacity="0.5">
+          <animate attributeName="opacity" values="0.5;0.2;0.5" dur="2.2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="550" cy="120" r="1.5" fill="#e8a0b0" opacity="0.4">
+          <animate attributeName="opacity" values="0.4;0.1;0.4" dur="2.7s" repeatCount="indefinite"/>
+        </circle>
+        <!-- Bed -->
+        <rect x="170" y="140" width="350" height="100" fill="#3a2860" rx="10"/>
+        <rect x="160" y="130" width="30" height="120" fill="#4a3870" rx="5"/>
+        <rect x="510" y="150" width="20" height="100" fill="#4a3870" rx="5"/>
+        <!-- Blanket -->
+        <rect x="190" y="160" width="320" height="65" fill="#5a4090" rx="8"/>
+        <!-- Pillow -->
+        <ellipse cx="230" cy="158" rx="45" ry="18" fill="#d8c8e8"/>
+        <!-- Princess - now with color returning -->
+        <circle cx="235" cy="138" r="25" fill="#f0d0b0"/>
+        <path d="M210,138 Q210,110 235,108 Q260,110 260,138" fill="#2a1a10"/>
+        <path d="M210,138 Q205,150 208,160" fill="#2a1a10"/>
+        <path d="M260,138 Q265,145 262,155" fill="#2a1a10"/>
+        <!-- Opening eyes and smile -->
+        <circle cx="225" cy="140" r="3" fill="#4a3020"/>
+        <circle cx="245" cy="140" r="3" fill="#4a3020"/>
+        <circle cx="224" cy="139" r="1" fill="white"/>
+        <circle cx="244" cy="139" r="1" fill="white"/>
+        <path d="M228,150 Q235,156 242,150" stroke="#c08070" fill="none" stroke-width="1.5"/>
+        <!-- Healthy blush -->
+        <circle cx="220" cy="145" r="6" fill="#e8a0b0" opacity="0.25"/>
+        <circle cx="250" cy="145" r="6" fill="#e8a0b0" opacity="0.25"/>
+        <!-- Healing glow on chest -->
+        <circle cx="300" cy="175" r="20" fill="#f5d680" opacity="0.15">
+          <animate attributeName="r" values="18;22;18" dur="3s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.15;0.25;0.15" dur="3s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="300" cy="175" r="8" fill="#fffde8" opacity="0.3">
+          <animate attributeName="opacity" values="0.3;0.5;0.3" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <!-- King standing with jar -->
+        <rect x="420" y="90" width="18" height="50" fill="#3a2860"/>
+        <circle cx="429" cy="82" r="14" fill="#d8c0a0"/>
+        <polygon points="418,72 424,58 429,68 434,58 440,72" fill="#f5d680"/>
+        <!-- Tilted jar pouring light -->
+        <rect x="385" y="115" width="14" height="18" fill="#b8d8f8" opacity="0.3" rx="2" transform="rotate(-30, 392, 124)"/>
+        <!-- Light drops falling -->
+        <circle cx="385" cy="135" r="3" fill="#fffde8" opacity="0.7">
+          <animate attributeName="cy" values="135;165" dur="2s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.7;0" dur="2s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="390" cy="140" r="2" fill="#fffde8" opacity="0.5">
+          <animate attributeName="cy" values="140;170" dur="2.5s" repeatCount="indefinite"/>
+          <animate attributeName="opacity" values="0.5;0" dur="2.5s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+    </div>
+    <p class="story-text">
+      הַמֶּלֶךְ טִפְטֵף אֶת מֵי <span class="moon-word">הַיָּרֵחַ</span> הַזּוֹהֲרִים עַל לִבָּהּ שֶׁל <span class="princess-word">כּוֹכָבִית</span>.
+      וּפִתְאוֹם — קָרָה נֵס! אוֹר רַךְ וְחַמִּים הִתְפַּשֵּׁט בְּכָל גּוּפָהּ.
+      הַלְּחָיַיִם שֶׁלָּהּ הִתְאַדְּמוּ, הָעֵינַיִם נִפְתְּחוּ לְאַט,
+      וְחִיּוּךְ קָטָן עָלָה עַל שְׂפָתֶיהָ.
+    </p>
+  </div>
+
+  <div class="divider">✦ ✦ ✦</div>
+
+  <!-- Section 8 - Ending -->
+  <div class="story-section">
+    <p class="story-text">
+      <span class="highlight">"אַבָּא?"</span> לָחֲשָׁה כּוֹכָבִית. <span class="highlight">"חָלַמְתִּי שֶׁ<span class="moon-word">הַיָּרֵחַ</span> שָׁר לִי שִׁיר עֵרֶשׂ."</span>
+    </p>
+    <p class="story-text" style="margin-top: 20px;">
+      הַמֶּלֶךְ חִבֵּק אוֹתָהּ בְּחָזְקָה וְדִמְעוֹת שֶׁל שִׂמְחָה זָלְגוּ מֵעֵינָיו.
+    </p>
+    <p class="story-text" style="margin-top: 20px;">
+      מֵאוֹתוֹ לַיְלָה, בְּכָל פַּעַם שֶׁ<span class="moon-word">הַיָּרֵחַ</span> עוֹלֶה בַּשָּׁמַיִם,
+      <span class="princess-word">כּוֹכָבִית</span> יוֹצֵאת לַמִּרְפֶּסֶת, מְנוֹפֶפֶת לוֹ וְלוֹחֶשֶׁת:
+      <span class="highlight">"תּוֹדָה, יָרֵחַ יָקָר. תּוֹדָה שֶׁרִפֵּאתָ אוֹתִי."</span>
+    </p>
+    <p class="story-text" style="margin-top: 20px;">
+      וְאִם תִּסְתַּכְּלוּ הַלַּיְלָה מֵהַחַלּוֹן, אוּלַי תִּרְאוּ אֶת <span class="moon-word">הַיָּרֵחַ</span> מְחַיֵּךְ — 
+      כִּי הוּא תָּמִיד שָׂמֵחַ כְּשֶׁיְּלָדִים מִסְתַּכְּלִים עָלָיו לִפְנֵי הַשֵּׁנָה.
+    </p>
+  </div>
+
+  <div class="story-ending">
+    <div class="ending-text">🌙 לַיְלָה טוֹב, חֲבִיבִי 🌙</div>
+    <div class="ending-sub">שֶׁהַיָּרֵחַ יִשְׁמוֹר עָלַיִךְ בַּחֲלוֹמוֹת</div>
+  </div>
+
+</div>
+
+<script>
+  // Generate random stars
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 80; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.left = Math.random() * 100 + '%';
+    star.style.top = Math.random() * 100 + '%';
+    star.style.setProperty('--dur', (1.5 + Math.random() * 3) + 's');
+    star.style.animationDelay = Math.random() * 3 + 's';
+    if (Math.random() > 0.7) {
+      star.style.width = '3px';
+      star.style.height = '3px';
+    }
+    starsContainer.appendChild(star);
+  }
+</script>
+
+</body>
+</html>
